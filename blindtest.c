@@ -149,7 +149,36 @@ int load_songs(char *filename, Song * chanson) {
     return count;
 }
 
+int melange_chanson(Song * chanson, int count)
+{
+    if(chanson == NULL)
+    {
+        return 0;
+    }
 
+    for(int i = 0; i < count; i++)
+    {
+        int alea = rand() % count;
+
+        char fichier_temp[50] = chanson[i].fichier;
+        char title_temp[50] = chanson[i].nom;
+        char artist_temp[50] = chanson[i].artiste;
+
+        strcpy(chanson[i].fichier, chanson[alea].fichier);
+        strcpy(chanson[i].nom, chanson[alea].nom);
+        strcpy(chanson[i].artiste, chanson[alea].artiste);
+
+        strcpy(chanson[alea].fichier,fichier_temp);
+        strcpy(chanson[alea].nom, title_temp);
+        strcpy(chanson[alea].artiste, artist_temp);
+
+    }
+
+
+
+
+    return count;
+}
 
 
 /* -------------------------------------------------- */
@@ -157,7 +186,7 @@ int load_songs(char *filename, Song * chanson) {
 /* -------------------------------------------------- */
 
 int main() {
-
+    srand(time(NULL));
 
 
     return 0;
