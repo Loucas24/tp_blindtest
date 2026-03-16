@@ -95,7 +95,6 @@ Retourne le nombre de morceaux chargés.
 */
 int load_songs(char *filename, Song * chanson) {
     int taille = 100;
-    chanson = malloc(sizeof(Song)*taille);
     if(chanson == NULL)
     {
         return 0;
@@ -149,7 +148,7 @@ int load_songs(char *filename, Song * chanson) {
     return count;
 }
 
-void melange_chanson(Song * chanson, int count)
+int melange_chanson(Song * chanson, int count)
 {
     if(chanson == NULL)
     {
@@ -160,9 +159,12 @@ void melange_chanson(Song * chanson, int count)
     {
         int alea = rand() % count;
 
-        char fichier_temp[50] = chanson[i].fichier;
-        char title_temp[50] = chanson[i].nom;
-        char artist_temp[50] = chanson[i].artiste;
+        char fichier_temp[50];
+        strcpy(fichier_temp,chanson[i].fichier);
+        char title_temp[50];
+        strcpy(title_temp,chanson[i].nom);
+        char artist_temp[50];
+        strcpy(artist_temp,chanson[i].artiste);
 
         strcpy(chanson[i].fichier, chanson[alea].fichier);
         strcpy(chanson[i].nom, chanson[alea].nom);
@@ -178,7 +180,6 @@ void melange_chanson(Song * chanson, int count)
 int gestion_joueur(Joueur * player)
 {
     int taille = 100;
-    player = malloc(sizeof(Joueur)*taille);
     if(player == NULL)
     {
         return 0;
@@ -211,7 +212,50 @@ int gestion_joueur(Joueur * player)
 /* -------------------------------------------------- */
 
 int main() {
+    int count;
+    int nb_joueur;
     srand(time(NULL));
+
+    Joueur * player;
+    player = malloc(sizeof(Joueur)*100);
+
+    nb_joueur = gestion_joueur(player);
+    Song * chanson = malloc(sizeof(Song)*100);
+    count = load_songs("songs.txt",chanson);
+    printf("Choix du joueur : ");
+    char joueur[50];
+    scanf("%s",&joueur);
+    int indice;
+    for(int i = 0; i < nb_joueur; i++)
+    {
+        if(strcmp(joueur, player[i].nom) == 0)
+        {
+            indice = i;
+        }
+        
+    }
+
+    melange_chanson(chanson, count);
+
+    for(int j = 0; j < count; j++)
+    {
+        char answer_temp[50];
+        play_song_excerpt_at(chanson[j].fichier, 15, 10);
+        printf("Devinez nom ou auteur : ");
+        getchar();
+        fgets(answer_temp,50,stdin);
+        if(string_equals_normalized(answer_temp,chanson[j].artiste) == 0 ||  string_equals_normalized(answer_temp,chanson[j].nom))
+        {
+            player[indice].score += 1;
+            printf("Bonne reponse pour %s\n",player[indice].nom);
+        }
+        else{
+            printf("Mauvaise reponse pour %s\n",player[indice].nom);
+        }
+    }
+
+    printf("%d bonne reponse pour %s",player[indice].score,player[indice].nom);
+
 
 
 
