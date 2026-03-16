@@ -149,7 +149,7 @@ int load_songs(char *filename, Song * chanson) {
     return count;
 }
 
-int melange_chanson(Song * chanson, int count)
+void melange_chanson(Song * chanson, int count)
 {
     if(chanson == NULL)
     {
@@ -173,9 +173,34 @@ int melange_chanson(Song * chanson, int count)
         strcpy(chanson[alea].artiste, artist_temp);
 
     }
+}
 
-
-
+int gestion_joueur(Joueur * player)
+{
+    int taille = 100;
+    player = malloc(sizeof(Joueur)*taille);
+    if(player == NULL)
+    {
+        return 0;
+    }
+    int count = 0;
+    int nb_joueurs = 0;
+    printf("Combien de joueurs ?\n");
+    scanf("%d",&nb_joueurs);
+    for(int i = 0; i < nb_joueurs; i++)
+    {
+        if (count>=taille)
+        {
+            taille *=2;
+            player = realloc(player,sizeof(Joueur)*taille);
+        }
+        char nom[50];
+        printf("Nom du joueur : ");
+        scanf("%s",&nom);
+        strcpy(player[i].nom,nom);
+        player[i].score = 0;
+        count += 1;
+    }
 
     return count;
 }
@@ -187,6 +212,7 @@ int melange_chanson(Song * chanson, int count)
 
 int main() {
     srand(time(NULL));
+
 
 
     return 0;

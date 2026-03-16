@@ -22,6 +22,8 @@ typedef struct
 }ListeJoueurs;
 
 int load_songs(char *filename, Song * chanson);
+void melange_chanson(Song * chanson, int count);
+int gestion_joueur(Joueur * player);
 
 
 
