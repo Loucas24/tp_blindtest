@@ -18,11 +18,11 @@ typedef struct
 {
     char nom[50];
     int meilleur;
-    ListeJoueurs * suivant;
+    struct ListeJoueurs * suivant;
 }ListeJoueurs;
 
 int load_songs(char *filename, Song * chanson);
-void melange_chanson(Song * chanson, int count);
+int melange_chanson(Song * chanson, int count);
 int gestion_joueur(Joueur * player);
 
 

@@ -222,39 +222,35 @@ int main() {
     nb_joueur = gestion_joueur(player);
     Song * chanson = malloc(sizeof(Song)*100);
     count = load_songs("songs.txt",chanson);
-    printf("Choix du joueur : ");
-    char joueur[50];
-    scanf("%s",&joueur);
-    int indice;
-    for(int i = 0; i < nb_joueur; i++)
-    {
-        if(strcmp(joueur, player[i].nom) == 0)
-        {
-            indice = i;
-        }
-        
-    }
+    printf("Le blindtest va commencer en suivant l ordre d ajout des joueurs\n ");
 
     melange_chanson(chanson, count);
-
-    for(int j = 0; j < count; j++)
+    for(int i = 0; i < nb_joueur; i++)
     {
-        char answer_temp[50];
-        play_song_excerpt_at(chanson[j].fichier, 15, 10);
-        printf("Devinez nom ou auteur : ");
-        getchar();
-        fgets(answer_temp,50,stdin);
-        if(string_equals_normalized(answer_temp,chanson[j].artiste) == 0 ||  string_equals_normalized(answer_temp,chanson[j].nom))
+        for(int j = 0; j < count; j++)
         {
-            player[indice].score += 1;
-            printf("Bonne reponse pour %s\n",player[indice].nom);
-        }
-        else{
-            printf("Mauvaise reponse pour %s\n",player[indice].nom);
-        }
+            char answer_temp[50];
+            play_song_excerpt_at(chanson[j].fichier, 15, 10);
+            printf("Devinez nom ou auteur : ");
+            getchar();
+            fgets(answer_temp,50,stdin);
+            trim_newline(answer_temp);
+            if(string_equals_normalized(answer_temp,chanson[j].artiste) == 1 ||  string_equals_normalized(answer_temp,chanson[j].nom) == 1)
+            {
+                player[i].score += 1;
+                printf("Bonne reponse pour %s\n",player[i].nom);
+            }
+            else{
+                printf("Mauvaise reponse pour %s\n",player[i].nom);
+            }
     }
-
-    printf("%d bonne reponse pour %s",player[indice].score,player[indice].nom);
+    }
+    
+    for(int i = 0; i < nb_joueur; i++)
+    {
+        printf("%d bonne reponse pour %s",player[i].score,player[i].nom);
+    }
+    
 
 
 
