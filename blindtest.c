@@ -177,6 +177,8 @@ int melange_chanson(Song * chanson, int count)
     }
 }
 
+
+
 int gestion_joueur(Joueur * player)
 {
     int taille = 100;
@@ -204,6 +206,18 @@ int gestion_joueur(Joueur * player)
     }
 
     return count;
+}
+
+
+void load_player(Joueur * player, char filename[50], int nb_joueur)
+{
+    FILE * f;
+    f = fopen(filename,"r+");
+    for(int i = 0; i < nb_joueur; i++)
+    {
+        fprintf(f,"%s : %d\n", player[i].nom,player[i].score);
+    }
+    fclose(f);
 }
 
 
@@ -248,9 +262,10 @@ int main() {
     
     for(int i = 0; i < nb_joueur; i++)
     {
-        printf("%d bonne reponse pour %s",player[i].score,player[i].nom);
+        printf("%d bonne reponse pour %s\n",player[i].score,player[i].nom);
     }
     
+    load_player(player,"players.txt",nb_joueur);
 
 
 
